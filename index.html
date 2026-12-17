@@ -13,42 +13,52 @@
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 <style>
-/* Mobile navigation button: desktop sidebar remains unchanged. */
-.menu-toggle { display: none; }
+/* Mobile menu button: fixed to the screen, independent of page layout. */
+.menu-toggle {
+  display: none;
+}
 @media (max-width: 760px) {
   .menu-toggle {
-    display: flex;
-    position: fixed;
-    top: 14px;
-    right: 16px;
-    z-index: 300;
-    width: 46px;
-    height: 46px;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid #C5A12E;
-    border-radius: 5px;
-    background: #193D30;
-    color: #F7F2E9;
-    font-size: 25px;
-    line-height: 1;
-    cursor: pointer;
-    box-shadow: 0 4px 16px rgba(0,0,0,.2);
+    display: flex !important;
+    position: fixed !important;
+    top: 14px !important;
+    right: 16px !important;
+    z-index: 9999 !important;
+    width: 48px !important;
+    height: 48px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 1px solid #C5A12E !important;
+    border-radius: 6px !important;
+    background: #193D30 !important;
+    color: #F7F2E9 !important;
+    font-size: 27px !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 16px rgba(0,0,0,.25) !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
   }
-  .sidebar { z-index: 250; }
+  .sidebar {
+    z-index: 9998 !important;
+  }
 }
 </style>
 </head>
 <body class="portfolio-single-page">
 <div id="loader"><h1>Zikremariam Abebe</h1><div class="loader-line"></div><p>PERSONAL PORTFOLIO</p></div>
-<div class="site-shell">
 
-    <button class="menu-toggle" id="menuToggle"
-            aria-label="Open navigation"
-            aria-controls="sidebar"
-            aria-expanded="false">
-        ☰
-    </button>
+<!-- Mobile navigation button is kept outside the page layout so it stays visible. -->
+<button class="menu-toggle" id="menuToggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-controls="sidebar"
+        aria-expanded="false">
+    ☰
+</button>
+
+<div class="site-shell">
 
     
 <aside class="sidebar" id="sidebar">
