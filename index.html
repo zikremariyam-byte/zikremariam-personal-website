@@ -11,16 +11,38 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+/* Mobile navigation button: desktop sidebar remains unchanged. */
+.menu-toggle { display: none; }
+@media (max-width: 760px) {
+  .menu-toggle {
+    display: flex;
+    position: fixed;
+    top: 14px;
+    right: 16px;
+    z-index: 300;
+    width: 46px;
+    height: 46px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #C5A12E;
+    border-radius: 5px;
+    background: #193D30;
+    color: #F7F2E9;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,0,0,.2);
+  }
+  .sidebar { z-index: 250; }
+}
+</style>
 </head>
 <body class="portfolio-single-page">
 <div id="loader"><h1>Zikremariam Abebe</h1><div class="loader-line"></div><p>PERSONAL PORTFOLIO</p></div>
 <div class="site-shell">
-  <button class="menu-toggle" id="menuToggle"
-        aria-label="Open navigation"
-        aria-controls="sidebar"
-        aria-expanded="false">
-  ☰
-</button>
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
 <aside class="sidebar" id="sidebar">
 <div class="sidebar-brand">
 <span class="brand-mark">ZA</span>
